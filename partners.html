@@ -53,25 +53,39 @@
 </header>
 
 <style>
-.pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem;margin:1.2rem 0 2.4rem}
-.pp-card{display:flex;flex-direction:column;padding:1.3rem 1.35rem 1.25rem;border-radius:16px;background:#fff;border:1px solid rgba(12,72,96,.12);box-shadow:var(--shadow-sm)}
-.pp-card .eyebrow{margin:0 0 .35rem}
-.pp-card h3{margin:0 0 .2rem;font-size:1.2rem;line-height:1.25}
-.pp-card .who{margin:0 0 .15rem;font-weight:600;font-size:.92rem}
-.pp-card .where{margin:0 0 .7rem;color:var(--muted);font-size:.86rem}
-.pp-card p.d{margin:0 0 1rem;font-size:.95rem;line-height:1.55}
-.pp-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.pp-acts .tel{font-size:.9rem;font-weight:600}
 .pp-note{margin:1.4rem 0 0;padding:1rem 1.2rem;border-radius:var(--r-md);background:var(--sage-tint);border:1px solid rgba(132,156,144,.45);font-size:.93rem;color:var(--ink)}
 .pp-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 .4rem}
 .pp-jump a{display:inline-block;padding:.4rem .9rem;border-radius:var(--r-pill);background:var(--paper);border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:.9rem}
-.pp-sec{scroll-margin-top:90px}
-.pp-img{display:flex;align-items:center;justify-content:center;height:130px;margin:-.3rem 0 1rem;padding:.6rem;border-radius:12px;background:#fff;border:1px solid var(--line)}
-.pp-img img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
-.pp-res{margin:0 0 1rem;padding:.75rem .9rem;border-radius:12px;background:var(--sage-tint)}
-.pp-res-h{margin:0 0 .3rem!important;font-weight:600;font-size:.85rem}
-.pp-res ul{margin:0;padding-left:1.1rem;font-size:.9rem}
-.pp-res li{margin:.2rem 0}
+.pp-sec{scroll-margin-top:90px;margin:2.8rem 0 .2rem}
+.pp-intro{margin:0 0 1.1rem;color:var(--muted)}
+.pp-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.1rem;margin:0 0 1rem;align-items:stretch}
+.pp-grid>.pp-card{flex:0 1 calc(50% - .55rem);min-width:270px}
+@media (max-width:640px){.pp-grid>.pp-card{flex-basis:100%;min-width:0}}
+.pp-card{display:flex;flex-direction:column;border-radius:18px;background:#fff;border:1px solid rgba(12,72,96,.10);box-shadow:0 1px 2px rgba(12,72,96,.04),0 8px 24px rgba(12,72,96,.05);overflow:hidden}
+.pp-img{height:116px;display:flex;align-items:center;justify-content:center;padding:14px 24px;background:var(--sage-tint);border-bottom:1px solid rgba(132,156,144,.35)}
+.pp-img img{display:block;max-width:100%;height:88px;width:auto;max-height:88px;object-fit:contain;background:#fff;padding:8px 14px;border-radius:12px;border:1px solid rgba(132,156,144,.45);box-sizing:border-box}
+.pp-mono span{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(132,156,144,.6);font-family:var(--display);font-size:1.45rem;color:#0C4860;letter-spacing:.03em}
+.pp-body{padding:1.15rem 1.3rem 0;display:flex;flex-direction:column;flex:1}
+.pp-body .eyebrow{margin:0 0 .35rem}
+.pp-body h3{margin:0 0 .35rem;font-size:1.18rem;line-height:1.25}
+.pp-body .who{margin:0 0 .8rem;font-size:.88rem;font-weight:600;color:var(--ink);line-height:1.45}
+.pp-body .where{font-weight:400;color:var(--muted)}
+.pp-body p.d{margin:0 0 .55rem;font-size:.95rem;line-height:1.6}
+.pp-more{margin:0 0 .8rem}
+.pp-more summary{cursor:pointer;font-size:.88rem;font-weight:600;color:#0C4860;list-style:none;display:inline-block}
+.pp-more summary::-webkit-details-marker{display:none}
+.pp-more summary::after{content:" +"}
+.pp-more[open] summary::after{content:" \2212"}
+.pp-more[open] summary{margin-bottom:.45rem}
+.pp-res{list-style:none;margin:.3rem 0 .9rem;padding:0;border-top:1px solid rgba(12,72,96,.08)}
+.pp-res li{border-bottom:1px solid rgba(12,72,96,.08);margin:0}
+.pp-res a{display:flex;gap:.55rem;align-items:center;padding:.55rem 0;font-size:.9rem;text-decoration:none;color:#0C4860}
+.pp-res a:hover{text-decoration:underline}
+.pp-res svg{width:17px;height:17px;flex:none;color:#849C90}
+.pp-res span{margin-left:auto;color:var(--muted);font-size:.72rem;letter-spacing:.06em}
+.pp-acts{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.9rem 1.3rem 1.25rem;margin-top:auto}
+.pp-acts .tel{font-size:.9rem;font-weight:600;color:var(--ink)}
+.prose .pp-end{margin-top:2.6rem;text-align:center;color:var(--muted)}
 </style>
 
 <main id="main">
@@ -88,7 +102,7 @@
   <div class="wrap wrap-narrow prose" data-reveal>
 
     <p>Upper cervical care is one piece of feeling well. When a patient needs something I don&#8217;t do, I want to send them to someone I know and trust.</p>
-    <p>These are the providers I refer to across the Upstate. II&#8217;ve met them, I know how they work, and many of them send their own patients to me.#8217;ve gotten to know each of them and how they work.</p>
+    <p>These are the providers I refer to across the Upstate. I&#8217;ve gotten to know each of them and how they work.</p>
 
     <p class="pp-note"><strong>Good to know:</strong> I don&#8217;t pay or receive referral fees. Each provider sets their own services, prices and scheduling, so please contact them directly. If you&#8217;re not sure who&#8217;s the right fit, ask me at your next visit or text me at <a href="sms:+18034291231">803-429-1231</a>.</p>
 
@@ -100,142 +114,189 @@
     </nav>
 
     <h2 id="pregnancy-birth-postpartum" class="pp-sec">Pregnancy, birth &amp; postpartum</h2>
+    <p class="pp-intro">Support for moms and families before, during and after birth.</p>
     <div class="pp-grid">
       <article class="pp-card">
-        <p class="eyebrow">Doula &amp; family care</p>
-        <h3>Divinity Doula</h3>
-        <p class="who">Jernae Webb</p>
-        <p class="where">Upstate SC</p>
-        <p class="d">Divinity Doula is an inclusive, neurodivergent-friendly maternal and family care collective supporting families from pregnancy through early childhood. Through birth and postpartum doula services and early-learning-focused nanny care, they provide compassionate, individualized support that meets each family where they are, honoring their unique needs, values, and goals.</p>
+        <div class="pp-img pp-mono" aria-hidden="true"><span>DD</span></div>
+        <div class="pp-body">
+          <p class="eyebrow">Doula &amp; family care</p>
+          <h3>Divinity Doula</h3>
+          <p class="who">Jernae Webb<br><span class="where">Upstate SC</span></p>
+          <p class="d">Divinity Doula is an inclusive, neurodivergent-friendly maternal and family care collective supporting families from pregnancy through early childhood.</p>
+          <details class="pp-more"><summary>Read more</summary><p class="d">Through birth and postpartum doula services and early-learning-focused nanny care, they provide compassionate, individualized support that meets each family where they are, honoring their unique needs, values, and goals.</p></details>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://divinitydoula.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18646315291">864-631-5291</a></div>
       </article>
       <article class="pp-card">
-        <p class="eyebrow">Doula</p>
-        <h3>Birth Ally</h3>
-        <p class="who">Michelle Tighe</p>
-        <p class="where">Greenville &amp; Spartanburg</p>
-        <p class="d">Michelle is a doula serving families in Greenville and Spartanburg. She offers birth doula support and private, in-home childbirth education, plus placenta encapsulation, belly binding and postpartum support.</p>
+        <div class="pp-img pp-mono" aria-hidden="true"><span>BA</span></div>
+        <div class="pp-body">
+          <p class="eyebrow">Doula</p>
+          <h3>Birth Ally</h3>
+          <p class="who">Michelle Tighe<br><span class="where">Greenville &amp; Spartanburg</span></p>
+          <p class="d">Michelle is a doula serving families in Greenville and Spartanburg.</p>
+          <details class="pp-more"><summary>Read more</summary><p class="d">She offers birth doula support and private, in-home childbirth education, plus placenta encapsulation, belly binding and postpartum support.</p></details>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://yourbirthally.com" target="_blank" rel="noopener">Visit website</a></div>
       </article>
       <article class="pp-card">
-        <p class="eyebrow">Mother &amp; family support</p>
-        <h3>Holding Mothers</h3>
-        <p class="who">Kirsten Freeman</p>
-        <p class="where">Greenville</p>
-        <p class="d">Holding Mothers is a Greenville nonprofit dedicated to “Nurturing Mothers, Transforming Communities.” They offer support and resources for mothers and parents across the Upstate, including a free birth plan resource.</p>
+        <div class="pp-img pp-mono" aria-hidden="true"><span>HM</span></div>
+        <div class="pp-body">
+          <p class="eyebrow">Mother &amp; family support</p>
+          <h3>Holding Mothers</h3>
+          <p class="who">Kirsten Freeman<br><span class="where">Greenville</span></p>
+          <p class="d">Holding Mothers is a Greenville nonprofit dedicated to “Nurturing Mothers, Transforming Communities.” They offer support and resources for mothers and parents across the Upstate, including a free birth plan resource.</p>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://holdingmothers.org" target="_blank" rel="noopener">Visit website</a></div>
       </article>
       <article class="pp-card">
-        <p class="eyebrow">Maternal mental health</p>
-        <h3>Safe Haven Trauma Services</h3>
-        <p class="who">Natalie Bowler, LPC</p>
-        <p class="where">Telehealth (SC &amp; TN)</p>
-        <p class="d">Natalie is a licensed professional counselor who supports women through pregnancy, postpartum and the early parenting years with attachment-focused, trauma-informed therapy. Sessions are by telehealth for South Carolina and Tennessee residents, and she offers a free 15-minute consultation call.</p>
+        <div class="pp-img pp-mono" aria-hidden="true"><span>SH</span></div>
+        <div class="pp-body">
+          <p class="eyebrow">Maternal mental health</p>
+          <h3>Safe Haven Trauma Services</h3>
+          <p class="who">Natalie Bowler, LPC<br><span class="where">Telehealth (SC &amp; TN)</span></p>
+          <p class="d">Natalie is a licensed professional counselor who supports women through pregnancy, postpartum and the early parenting years with attachment-focused, trauma-informed therapy.</p>
+          <details class="pp-more"><summary>Read more</summary><p class="d">Sessions are by telehealth for South Carolina and Tennessee residents, and she offers a free 15-minute consultation call.</p></details>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://safehaventherapy.com" target="_blank" rel="noopener">Visit website</a></div>
       </article>
       <article class="pp-card">
-        <p class="eyebrow">Lactation</p>
-        <h3>Nourish: Integrative Lactation &amp; Wellness</h3>
-        <p class="who">Meredith Wentzel, MA, IBCLC, LMBT</p>
-        <p class="where">Greenville</p>
-        <p class="d">Meredith is an International Board Certified Lactation Consultant and licensed massage therapist. Nourish offers prenatal lactation support, breastfeeding, bottle-feeding, and pumping help, plus classes and support groups.</p>
+        <div class="pp-img pp-mono" aria-hidden="true"><span>N</span></div>
+        <div class="pp-body">
+          <p class="eyebrow">Lactation</p>
+          <h3>Nourish: Integrative Lactation &amp; Wellness</h3>
+          <p class="who">Meredith Wentzel, MA, IBCLC, LMBT<br><span class="where">Greenville</span></p>
+          <p class="d">Meredith is an International Board Certified Lactation Consultant and licensed massage therapist.</p>
+          <details class="pp-more"><summary>Read more</summary><p class="d">Nourish offers prenatal lactation support, breastfeeding, bottle-feeding, and pumping help, plus classes and support groups.</p></details>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://nourishgreenville.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18647574951">864-757-4951</a></div>
       </article>
     </div>
 
     <h2 id="pelvic-health-physical-therapy" class="pp-sec">Pelvic health &amp; physical therapy</h2>
+    <p class="pp-intro">Hands-on rehab for the pelvic floor, core and the rest of the body.</p>
     <div class="pp-grid">
       <article class="pp-card">
-        <p class="eyebrow">Pelvic floor PT &amp; lactation</p>
-        <h3>Elevate Women&#x27;s Health PT + Lactation</h3>
-        <p class="who">Dr. Whitney Sippl, DPT, WCS, IBCLC</p>
-        <p class="where">Home visits across the Upstate; Greenville &amp; Seneca clinics</p>
-        <p class="d">Whitney has been a pelvic floor physical therapist for over 15 years and is also a lactation consultant (IBCLC). She sees women and children in their homes through the upstate and at clinic locations in Greenville and Seneca. She offers hands-on manual therapy for all the muscles around the pelvis and core and teaches women how to care for their own pelvic floor and core. She works with women throughout all phases of life from fertility support, pregnancy, postpartum (including after a C-section), perimenopause and menopause. She treats common symptoms including pelvic, SI joint and tailbone pain, pain with intercourse, prolapse, scar adhesions, diastasis, and bladder and bowel issues.</p>
+        <div class="pp-img pp-mono" aria-hidden="true"><span>EW</span></div>
+        <div class="pp-body">
+          <p class="eyebrow">Pelvic floor PT &amp; lactation</p>
+          <h3>Elevate Women&#x27;s Health PT + Lactation</h3>
+          <p class="who">Dr. Whitney Sippl, DPT, WCS, IBCLC<br><span class="where">Home visits across the Upstate; Greenville &amp; Seneca clinics</span></p>
+          <p class="d">Whitney has been a pelvic floor physical therapist for over 15 years and is also a lactation consultant (IBCLC).</p>
+          <details class="pp-more"><summary>Read more</summary><p class="d">She sees women and children in their homes through the upstate and at clinic locations in Greenville and Seneca. She offers hands-on manual therapy for all the muscles around the pelvis and core and teaches women how to care for their own pelvic floor and core. She works with women throughout all phases of life from fertility support, pregnancy, postpartum (including after a C-section), perimenopause and menopause. She treats common symptoms including pelvic, SI joint and tailbone pain, pain with intercourse, prolapse, scar adhesions, diastasis, and bladder and bowel issues.</p></details>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://elevatewomenshealthpt.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18647849785">864-784-9785</a></div>
       </article>
       <article class="pp-card">
-        <div class="pp-img"><img src="assets/partners/bodyworks-logo.webp" alt="Body Works Women&#x27;s Health &amp; Wellness logo"></div><p class="eyebrow">Pelvic floor PT</p>
-        <h3>Body Works Women&#x27;s Health &amp; Wellness</h3>
-        <p class="who">Dr. Elizabeth Eldridge, PT, DPT</p>
-        <p class="where">Greer</p>
-        <p class="d">Dr. Eldridge is a board-certified clinical specialist in pelvic and women&#x27;s health physical therapy.</p>
-        <div class="pp-res"><p class="pp-res-h">Free resources</p><ul><li><a href="assets/partners/body-works-at-home-chiro-special.pdf" target="_blank" rel="noopener">$59 evaluation for At Home Chiropractic patients (flyer)</a></li></ul></div><div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://bodyworks-physicaltherapy.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18642368146">864-236-8146</a></div>
+        <div class="pp-img"><img src="assets/partners/bodyworks-logo.webp" alt="Body Works Women&#x27;s Health &amp; Wellness logo"></div>
+        <div class="pp-body">
+          <p class="eyebrow">Pelvic floor PT</p>
+          <h3>Body Works Women&#x27;s Health &amp; Wellness</h3>
+          <p class="who">Dr. Elizabeth Eldridge, PT, DPT<br><span class="where">Greer</span></p>
+          <p class="d">Dr. Eldridge is a board-certified clinical specialist in pelvic and women&#x27;s health physical therapy.</p>
+          <ul class="pp-res"><li><a href="assets/partners/body-works-at-home-chiro-special.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Body Works patient flyer <span>PDF</span></a></li></ul>
+        </div>
+        <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://bodyworks-physicaltherapy.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18642368146">864-236-8146</a></div>
       </article>
       <article class="pp-card">
-        <div class="pp-img"><img src="assets/partners/purposed-logo.webp" alt="Purposed Physical Therapy logo"></div><p class="eyebrow">Physical therapy</p>
-        <h3>Purposed Physical Therapy</h3>
-        <p class="who">Dr. Thomas Denis, PT, DPT</p>
-        <p class="where">Greenville</p>
-        <p class="d">Purposed Physical Therapy is a Greenville clinic where every visit is a one-on-one, 60-minute session with a Doctor of Physical Therapy. They help people of all ages and activity levels with general pain, orthopedic and sports injuries, and rehab after surgery, and offer dry needling, 3D running analysis and blood flow restriction training. They accept most insurance plans.</p>
+        <div class="pp-img"><img src="assets/partners/purposed-logo.webp" alt="Purposed Physical Therapy logo"></div>
+        <div class="pp-body">
+          <p class="eyebrow">Physical therapy</p>
+          <h3>Purposed Physical Therapy</h3>
+          <p class="who">Dr. Thomas Denis, PT, DPT<br><span class="where">Greenville</span></p>
+          <p class="d">Purposed Physical Therapy is a Greenville clinic where every visit is a one-on-one, 60-minute session with a Doctor of Physical Therapy.</p>
+          <details class="pp-more"><summary>Read more</summary><p class="d">They help people of all ages and activity levels with general pain, orthopedic and sports injuries, and rehab after surgery, and offer dry needling, 3D running analysis and blood flow restriction training. They accept most insurance plans.</p></details>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://www.purposedphysicaltherapy.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18648811712">(864) 881-1712</a></div>
       </article>
     </div>
 
     <h2 id="acupuncture-massage-natural-health" class="pp-sec">Acupuncture, massage &amp; natural health</h2>
+    <p class="pp-intro">Gentle, whole-body care that pairs well with upper cervical adjustments.</p>
     <div class="pp-grid">
       <article class="pp-card">
-        <p class="eyebrow">Acupuncture</p>
-        <h3>Acupuncture &amp; Fertility</h3>
-        <p class="who">Cassandra Nelson, MS, LAc, Dipl. OM</p>
-        <p class="where">Greenville</p>
-        <p class="d">Cassandra is a licensed acupuncturist and fertility specialist with more than 20 years in practice, with a focus on women&#x27;s health. Her Greenville clinic offers acupuncture, herbal medicine, and nutrition support for fertility (including IUI/IVF support) and pregnancy.</p>
+        <div class="pp-img pp-mono" aria-hidden="true"><span>AF</span></div>
+        <div class="pp-body">
+          <p class="eyebrow">Acupuncture</p>
+          <h3>Acupuncture &amp; Fertility</h3>
+          <p class="who">Cassandra Nelson, MS, LAc, Dipl. OM<br><span class="where">Greenville</span></p>
+          <p class="d">Cassandra is a licensed acupuncturist and fertility specialist with more than 20 years in practice, with a focus on women&#x27;s health.</p>
+          <details class="pp-more"><summary>Read more</summary><p class="d">Her Greenville clinic offers acupuncture, herbal medicine, and nutrition support for fertility (including IUI/IVF support) and pregnancy.</p></details>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://acugreenville.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18643636404">864-363-6404</a></div>
       </article>
       <article class="pp-card">
-        <div class="pp-img"><img src="assets/partners/miszko-card.webp" alt="Dr. Tanya Miszko&#x27;s business card"></div><p class="eyebrow">Acupuncture</p>
-        <h3>AO–The Space (Acupuncture)</h3>
-        <p class="who">Dr. Tanya Miszko</p>
-        <p class="where">Greenville &amp; Anderson; in-home visits</p>
-        <p class="d">Dr. Miszko practices gentle Japanese-style acupuncture with very thin needles. She helps with stress, sleep, digestion, hormone balance, women&#x27;s health, and pain. She also sees patients in Anderson and offers in-home visits.</p>
+        <div class="pp-img"><img src="assets/partners/miszko-logo.webp" alt="30 Minutes of Everything logo"></div>
+        <div class="pp-body">
+          <p class="eyebrow">Acupuncture</p>
+          <h3>AO–The Space (Acupuncture)</h3>
+          <p class="who">Dr. Tanya Miszko<br><span class="where">Greenville &amp; Anderson; in-home visits</span></p>
+          <p class="d">Dr. Miszko practices gentle Japanese-style acupuncture with very thin needles. She helps with stress, sleep, digestion, hormone balance, women&#x27;s health, and pain.</p>
+          <details class="pp-more"><summary>Read more</summary><p class="d">She also sees patients in Anderson and offers in-home visits.</p></details>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://30minutesofeverything.com/services/acupuncture" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18456596133">845-659-6133</a></div>
       </article>
       <article class="pp-card">
-        <p class="eyebrow">Mobile massage</p>
-        <h3>Carolinas Mobile Massage Therapy</h3>
-        <p class="who">Ricky Cash, LMBT</p>
-        <p class="where">Comes to you across the Upstate</p>
-        <p class="d">Ricky is a licensed massage therapist with more than 20 years of experience who brings massage to clients&#x27; homes across Greenville, Spartanburg, and the Upstate. He offers Swedish, deep tissue, lymphatic drainage, and prenatal and postnatal massage, among other styles.</p>
+        <div class="pp-img pp-mono" aria-hidden="true"><span>CM</span></div>
+        <div class="pp-body">
+          <p class="eyebrow">Mobile massage</p>
+          <h3>Carolinas Mobile Massage Therapy</h3>
+          <p class="who">Ricky Cash, LMBT<br><span class="where">Comes to you across the Upstate</span></p>
+          <p class="d">Ricky is a licensed massage therapist with more than 20 years of experience who brings massage to clients&#x27; homes across Greenville, Spartanburg, and the Upstate.</p>
+          <details class="pp-more"><summary>Read more</summary><p class="d">He offers Swedish, deep tissue, lymphatic drainage, and prenatal and postnatal massage, among other styles.</p></details>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://greenvillespartanburgmobilemassage.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18885062006">(888) 506-2006</a></div>
       </article>
       <article class="pp-card">
-        <p class="eyebrow">Naturopathic medicine</p>
-        <h3>Unity Natural Healing</h3>
-        <p class="who">Dr. Aubree Bennett, N.D.</p>
-        <p class="where">Lake Norman area, NC</p>
-        <p class="d">Dr. Bennett is a naturopathic physician offering personalized holistic support through nutrition and lifestyle guidance, homeopathy, and Pranic Healing. She also offers pregnancy, birth, and postpartum support packages.</p>
+        <div class="pp-img pp-mono" aria-hidden="true"><span>UN</span></div>
+        <div class="pp-body">
+          <p class="eyebrow">Naturopathic medicine</p>
+          <h3>Unity Natural Healing</h3>
+          <p class="who">Dr. Aubree Bennett, N.D.<br><span class="where">Lake Norman area, NC</span></p>
+          <p class="d">Dr. Bennett is a naturopathic physician offering personalized holistic support through nutrition and lifestyle guidance, homeopathy, and Pranic Healing.</p>
+          <details class="pp-more"><summary>Read more</summary><p class="d">She also offers pregnancy, birth, and postpartum support packages.</p></details>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://unitynaturalhealing.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+13107490292">(310) 749-0292</a></div>
       </article>
       <article class="pp-card">
-        <div class="pp-img"><img src="assets/partners/matrix-logo.webp" alt="Matrix Chiropractic logo"></div><p class="eyebrow">Chiropractic &amp; SoftWave</p>
-        <h3>Matrix Chiropractic</h3>
-        <p class="who">Dr. Molly Spohn Lee</p>
-        <p class="where">Greenville</p>
-        <p class="d">Dr. Spohn is a chiropractic physician in Greenville whose office offers SoftWave therapy.</p>
-        <div class="pp-res"><p class="pp-res-h">Free resources</p><ul><li><a href="assets/partners/matrix-new-patient-flyer.webp" target="_blank" rel="noopener">New-patient flyer</a></li></ul></div><div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://matrixchiro.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18642633008">(864) 263-3008</a></div>
+        <div class="pp-img"><img src="assets/partners/matrix-logo.webp" alt="Matrix Chiropractic logo"></div>
+        <div class="pp-body">
+          <p class="eyebrow">Chiropractic &amp; SoftWave</p>
+          <h3>Matrix Chiropractic</h3>
+          <p class="who">Dr. Molly Spohn Lee<br><span class="where">Greenville</span></p>
+          <p class="d">Dr. Spohn is a chiropractic physician in Greenville whose office offers SoftWave therapy.</p>
+        </div>
+        <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://matrixchiro.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18642633008">(864) 263-3008</a></div>
       </article>
     </div>
 
     <h2 id="breathing-sleep-oral-function" class="pp-sec">Breathing, sleep &amp; oral function</h2>
+    <p class="pp-intro">Help for mouth breathing, snoring, tongue ties and jaw development.</p>
     <div class="pp-grid">
       <article class="pp-card">
-        <div class="pp-img"><img src="assets/partners/chrysalis-logo.webp" alt="Chrysalis Orofacial logo"></div><p class="eyebrow">Myofunctional therapy</p>
-        <h3>Chrysalis Orofacial</h3>
-        <p class="who">Katie Henley, MS, CCC-SLP</p>
-        <p class="where">Greenville</p>
-        <p class="d">Katie is a speech-language pathologist and orofacial myologist. Myofunctional therapy retrains the muscles of the tongue, lips, and face to support healthy breathing, chewing, swallowing, and sleep.</p>
-        <div class="pp-res"><p class="pp-res-h">Free resources</p><ul><li><a href="assets/partners/chrysalis-effects-of-sleep-disordered-breathing.pdf" target="_blank" rel="noopener">Effects of sleep-disordered breathing (children)</a></li><li><a href="assets/partners/chrysalis-sleep-apnea-in-adults.pdf" target="_blank" rel="noopener">Understanding sleep apnea in adults</a></li><li><a href="assets/partners/chrysalis-tethered-oral-tissues-guide.pdf" target="_blank" rel="noopener">Tethered oral tissues (tongue and lip ties) guide</a></li></ul></div><div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://chrysalisorofacial.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18643838634">(864) 383-8634</a></div>
+        <div class="pp-img"><img src="assets/partners/chrysalis-logo.webp" alt="Chrysalis Orofacial logo"></div>
+        <div class="pp-body">
+          <p class="eyebrow">Myofunctional therapy</p>
+          <h3>Chrysalis Orofacial</h3>
+          <p class="who">Katie Henley, MS, CCC-SLP<br><span class="where">Greenville</span></p>
+          <p class="d">Katie is a speech-language pathologist and orofacial myologist.</p>
+          <details class="pp-more"><summary>Read more</summary><p class="d">Myofunctional therapy retrains the muscles of the tongue, lips, and face to support healthy breathing, chewing, swallowing, and sleep.</p></details>
+          <ul class="pp-res"><li><a href="assets/partners/chrysalis-effects-of-sleep-disordered-breathing.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Sleep-disordered breathing in children <span>PDF</span></a></li><li><a href="assets/partners/chrysalis-sleep-apnea-in-adults.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Understanding sleep apnea in adults <span>PDF</span></a></li><li><a href="assets/partners/chrysalis-tethered-oral-tissues-guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Tongue and lip ties: a resource guide <span>PDF</span></a></li></ul>
+        </div>
+        <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://chrysalisorofacial.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+18643838634">(864) 383-8634</a></div>
       </article>
       <article class="pp-card">
-        <div class="pp-img"><img src="assets/partners/oasis-card.webp" alt="O.A.S.I.S. Wellness Center business card"></div><p class="eyebrow">Airway dentistry</p>
-        <h3>O.A.S.I.S. Wellness Center</h3>
-        <p class="who">Dr. Luis Crespo</p>
-        <p class="where">Rockwell &amp; Cornelius, NC</p>
-        <p class="d">Dr. Crespo is a holistic dentist focused on jaw development, sleep, airway, and oral function for pregnant women, babies, children, and adults.</p>
+        <div class="pp-img"><img src="assets/partners/oasis-logo.webp" alt="O.A.S.I.S. Wellness Center logo"></div>
+        <div class="pp-body">
+          <p class="eyebrow">Airway dentistry</p>
+          <h3>O.A.S.I.S. Wellness Center</h3>
+          <p class="who">Dr. Luis Crespo<br><span class="where">Rockwell &amp; Cornelius, NC</span></p>
+          <p class="d">Dr. Crespo is a holistic dentist focused on jaw development, sleep, airway, and oral function for pregnant women, babies, children, and adults.</p>
+        </div>
         <div class="pp-acts"><a class="btn btn-primary btn-sm" href="https://oasis-wc.com" target="_blank" rel="noopener">Visit website</a><a class="tel" href="tel:+19803326300">980-332-6300</a></div>
       </article>
     </div>
 
-    <p>Are you a provider in the Upstate who&#8217;d like to work together? <a href="mailto:sylviafrierson@gmail.com">Email me</a>. I&#8217;d love to meet you.</p>
+    <p class="pp-end">Are you a provider in the Upstate who&#8217;d like to work together? <a href="mailto:sylviafrierson@gmail.com">Email me</a>. I&#8217;d love to meet you.</p>
 
   </div>
 </div>
