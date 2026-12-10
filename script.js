@@ -3,3 +3,8 @@ Email: `+n.get("email")+`
 Phone: `+(n.get("phone")||"\u2014")+`
 
 `+n.get("message");window.location.href="mailto:sylviafrierson@gmail.com?subject="+encodeURIComponent("Website question from "+n.get("fname")+" "+n.get("lname"))+"&body="+encodeURIComponent(p),D.textContent="Couldn\u2019t send from the page, so your email app is opening with the message ready to send.",D.className="form-note ok"}if(n.get("company")){l();return}if(!window.fetch){v();return}s.disabled=!0,D.textContent="Sending\u2026",D.className="form-note",fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(n).toString()}).then(function(p){p.ok?l():v()}).catch(v).then(function(){s.disabled=!1})})}})();
+
+/* Print button on guide pages (no inline handlers: CSP) */
+document.querySelectorAll('[data-print]').forEach(function (b) {
+  b.addEventListener('click', function (e) { e.preventDefault(); window.print(); });
+});
