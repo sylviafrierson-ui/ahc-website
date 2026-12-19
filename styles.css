@@ -6,7 +6,7 @@
 .yt-box{margin:2.5rem 0 1rem;padding:1.5rem 1.6rem;border-radius:14px;background:#0C4860;color:#fff}
 .yt-box .eyebrow{color:rgba(255,255,255,.75)}
 .yt-box p{color:#fff}
-.yt-box .btn-primary{background:#fff;color:#0C4860;border-color:#fff}
+.yt-box .btn-primary{--btn-bg:#fff;--btn-fg:#0C4860;background:#fff;color:#0C4860;border-color:#fff}.yt-box .btn-primary:hover{--btn-bg:#F6F2EA;--btn-fg:#072e3e;background:#F6F2EA;color:#072e3e}
 .post-list{display:grid;gap:1.25rem;margin-top:2rem}
 .post-card{display:block;padding:1.4rem 1.5rem;border-radius:14px;background:#fff;border:1px solid rgba(12,72,96,.12);text-decoration:none;color:inherit;transition:transform .2s ease,box-shadow .2s ease}
 .post-card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(12,72,96,.12)}
