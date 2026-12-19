@@ -1,6 +1,6 @@
 /* Meta Pixel for At Home Chiropractic (ID 1598411941833783).
    Kept in its own file because the site's Content-Security-Policy blocks inline scripts.
-   No health information is ever sent: only PageView, ViewContent (pricing viewed), Lead (contact/desk-wellness form sent), CompleteRegistration (sleep guide sign-up), InitiateCheckout (gift certificate buy click) and Schedule (booking link clicked). */
+   No health information is ever sent: only PageView, ViewContent (pricing viewed), Lead (contact/desk-wellness/posture-scan form sent), CompleteRegistration (sleep guide sign-up), InitiateCheckout (gift certificate buy click) and Schedule (booking link clicked). */
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
