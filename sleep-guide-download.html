@@ -39,6 +39,46 @@
 .sg-try{border-left:3px solid var(--teal);padding:.4rem 0 .4rem 1rem;margin:.6rem 0 0;background:var(--paper)}
 .sg-warn{border:1px solid var(--line);border-radius:var(--r-sm,10px);padding:1rem 1.2rem;background:var(--paper);font-size:.95rem}
 .sg-print{margin-top:1rem}
+.sv-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,4vw,3.2rem);align-items:center;max-width:1040px}
+.sv-heroimg{border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:100%}
+.sv-btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.sv-guide{max-width:940px}
+.sv-guide h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:3.4rem 0 1rem;scroll-margin-top:90px}
+.sv-guide .sg-warn{margin:1.6rem 0 0}
+.sv-pick{background:var(--teal);color:#fff;border-radius:var(--r-lg);padding:1.5rem 1.6rem}
+.sv-pick h2{margin:0 0 .2rem;color:#fff}.sv-pick p{margin:0 0 1rem}
+.sv-pick div{display:flex;flex-wrap:wrap;gap:.6rem}
+.sv-pick a{background:var(--paper);color:var(--teal);font-weight:600;text-decoration:none;border-radius:999px;padding:.6rem 1.1rem}
+.sv-pick a:hover{background:var(--sage-tint)}
+.sv-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.2rem;margin:0 0 1.4rem;scroll-margin-top:90px}
+.sv-card>p{margin:.9rem 0 0}
+.sv-card h3{display:flex;align-items:center;gap:.7rem;font-size:1.4rem;margin:0 0 1rem}
+.sv-card h3 span{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-size:1rem}
+.sv-two,.sv-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.sv-side{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:center}
+.sv-four{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.sv-fig{margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--paper);border:3px solid var(--no)}
+.sv-fig img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sv-fig figcaption{background:var(--no);color:#fff;font-weight:700;text-align:center;padding:.4rem .5rem;line-height:1.3}
+.sv-yes{border-color:var(--yes)}.sv-yes figcaption{background:var(--yes)}
+.sv-sub{color:var(--muted);margin:-.4rem 0 1.1rem}
+.sv-links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:1rem 0 0}
+.sv-link{font-weight:600;text-decoration:underline}
+.sv-get{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:1.6rem;align-items:center}
+.sv-vid video,.sv-vid img{width:100%;height:auto;border-radius:var(--r-md);display:block}.sv-vid .sv-print{display:none}
+.sv-steps{padding-left:1.3rem;font-size:1.1rem;line-height:1.9;margin:0 0 .6rem}
+.sv-check{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.sv-check label{display:flex;gap:.8rem;align-items:flex-start;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-md);padding:1rem;cursor:pointer}
+.sv-check input{flex:0 0 auto;width:24px;height:24px;margin:.1rem 0 0;accent-color:var(--yes)}
+.sv-check label:has(:checked){border-color:var(--yes);background:var(--sage-tint)}
+.sv-day{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.sv-day p{background:var(--paper);border-radius:var(--r-md);padding:1.1rem 1.2rem;margin:0}
+.sv-day strong,.sv-day .sv-link{display:block}.sv-day .sv-link{margin-top:.4rem}
+.sv-next{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between;background:var(--teal);color:#fff;border-radius:var(--r-lg);padding:1.6rem;margin:3rem 0 0}
+.sv-next>div{flex:1 1 320px}.sv-next h2{color:#fff;margin:0 0 .4rem}.sv-next p{margin:0}
+.sv-look{display:grid;grid-template-columns:.8fr 1fr;gap:1.6rem;align-items:center}.sv-look img{border-radius:var(--r-lg);width:100%}
+@media(max-width:720px){.sv-hero,.sv-side,.sv-two,.sv-get,.sv-check,.sv-day,.sv-look{grid-template-columns:1fr}.sv-four{grid-template-columns:1fr 1fr}.sv-pair{gap:.6rem}.sv-card{padding:.9rem}.sv-pair figcaption{font-size:.95rem}}
+@media print{.sv-pick,.sv-next,.sv-links,.sv-vid video,.sv-day .sv-link{display:none!important}.sv-vid .sv-print{display:block}.sv-card,.sv-fig,.sv-check label{break-inside:avoid}.sv-guide h2{margin:1.2rem 0 .5rem;break-after:avoid}.sv-fig figcaption{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sv-get{grid-template-columns:200px 1fr}.sv-side{grid-template-columns:260px 1fr}.sv-pair{grid-template-columns:260px 260px}}
 @media print{.site-header,.site-footer,.cta-band,.sg-print,.skip-link{display:none!important}.section{padding:.6rem 0!important}.sg-guide h3{break-after:avoid}}
 
 </style>
@@ -73,65 +113,108 @@
 
 <main id="main">
 <article class="section page-head">
-  <div class="wrap wrap-narrow">
-    <p class="st-badge">Free guide &middot; Dr. Sylvia Frierson, DC</p>
-    <h1>Sleep Positions That Help Your Neck</h1>
-    <p class="lede">Whatever position you fall asleep in, your neck holds it for hours. There&#8217;s no one perfect position for everybody, but the goal is always the same: keep your head and neck roughly in line with the rest of your spine, the way they are when you stand tall.</p>
-    <p class="sg-print"><a class="btn btn-quiet" href="#" data-print>Print or save as PDF</a></p>
+  <div class="wrap sv-hero">
+    <div>
+      <p class="st-badge">Free guide &middot; Dr. Sylvia Frierson, DC</p>
+      <h1>Sleep Positions That Help Your Neck</h1>
+      <p class="lede">The goal is always the same: keep your head and neck roughly in line with the rest of your spine, the way they are when you stand tall.</p>
+      <p class="sg-print sv-btns"><a class="btn btn-primary" href="https://www.youtube.com/watch?v=IoH3CyRfbaI" target="_blank" rel="noopener">&#9654; Watch the video</a> <a class="btn btn-quiet" href="#" data-print>Print or save as PDF</a></p>
+    </div>
+    <img class="sv-heroimg" src="assets/images/sleep/right.webp" alt="Dr. Sylvia Frierson lying on her side with one pillow, head level" width="1200" height="900">
   </div>
 </article>
 
 <div class="section section-plaster page-body">
-  <div class="wrap wrap-narrow prose sg-guide">
+  <div class="wrap sv-guide sg-guide">
+    <nav class="sv-pick" aria-label="Jump to your sleep position">
+      <h2>How do you usually sleep?</h2>
+      <p>Tap yours to jump to it.</p>
+      <div><a href="#best">On my back</a><a href="#pillow">On my side</a><a href="#stomach">On my stomach</a><a href="#couch">On the couch</a><a href="#phone">With my phone</a></div>
+    </nav>
     <p class="sg-warn"><strong>General education, not medical advice.</strong> If you have sudden numbness or weakness, especially on one side, call 911 or your doctor first. See a healthcare provider for neck pain that is severe, follows an injury, or comes with new or worsening headaches.</p>
 
-    <h2>Best positions for back and side sleepers</h2>
-    <p><strong>Back sleepers:</strong> aim for neutral. Your face points at the ceiling, not tipped back and not tucked down. For a lot of people that&#8217;s one pillow, sometimes thinner than you&#8217;d think, that supports the curve of your neck.</p>
-    <p><strong>Side sleepers:</strong> choose a pillow that fills the gap between your shoulder and your ear, so your head doesn&#8217;t tip down toward the bed or up toward the ceiling. A pillow between your knees helps keep your hips level too.</p>
+    <h2 id="best">The two best positions</h2>
+    <div class="sv-two">
+      <article class="sv-card"><figure class="sv-fig sv-yes"><img src="assets/images/sleep/back.webp" alt="Dr. Sylvia lying on her back with one pillow, face toward the ceiling" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10003; On your back</figcaption></figure><p>One pillow, face to the ceiling. Not tipped back, not tucked down. It may be thinner than you&#8217;d think.</p></article>
+      <article class="sv-card"><figure class="sv-fig sv-yes"><img src="assets/images/sleep/right.webp" alt="Dr. Sylvia lying on her side with her head level" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10003; On your side</figcaption></figure><p>Pillow fills the gap between your shoulder and your ear. A second pillow between your knees helps keep your hips level.</p></article>
+    </div>
 
-    <h2>Your 6-point pillow and mattress check</h2>
-    <ol>
-      <li><strong>The 30-second photo check.</strong> Lie in your usual position and have someone look at you from the side, or prop up your phone and take a photo. Your nose should line up with the middle of your chest.</li>
-      <li><strong>Back sleeping:</strong> your face points at the ceiling, not tipped back or tucked down.</li>
-      <li><strong>Side sleeping:</strong> your pillow fills the shoulder-to-ear gap, with no arm pushed under it to make up the difference.</li>
-      <li><strong>Pillow shape:</strong> if it has gone flat or lumpy, it&#8217;s probably time for a new one. There&#8217;s no magic pillow; height matters more than brand.</li>
-      <li><strong>Mattress:</strong> look for a dip or sag where you lie. If your hips sink lower than your shoulders, your neck and back spend the night out of line.</li>
-      <li><strong>The wake-up check:</strong> notice how your neck feels in the first few minutes of the morning for a week after any change. Small changes, made consistently.</li>
-    </ol>
+    <h2 id="pillow">Side sleepers: which one looks like you?</h2>
+    <p class="sv-sub">Prop up your phone, take a photo, and compare. Your nose should line up with the middle of your chest.</p>
+    <div class="sv-four">
+      <figure class="sv-fig sv-no"><img src="assets/images/sleep/thin.webp" alt="Head dropping down into a pillow that is too thin" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10005; Too thin</figcaption></figure><figure class="sv-fig sv-yes"><img src="assets/images/sleep/right.webp" alt="Head level on a pillow of the right height" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10003; Just right</figcaption></figure><figure class="sv-fig sv-no"><img src="assets/images/sleep/thick.webp" alt="Head tipped up on a pillow stack that is too thick" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10005; Too thick</figcaption></figure><figure class="sv-fig sv-no"><img src="assets/images/sleep/arm.webp" alt="Arm pushed under the pillow" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10005; Arm under</figcaption></figure>
+    </div>
+    <p class="sv-links"><a class="sv-link" href="https://www.youtube.com/shorts/aaAkmOXMGYE" target="_blank" rel="noopener">&#9654; Watch: side sleeper pillow height</a><a class="sv-link" href="/favorites#sleep">See the pillow I recommend</a></p>
 
-    <h2>Five positions I&#8217;d steer you away from</h2>
-    <h3>1. Stomach sleeping</h3>
-    <p>To breathe, your head has to turn all the way to one side and stay there for hours, usually the same side night after night. The very top of your neck does most of that turning.</p>
-    <p class="sg-try"><strong>Try instead:</strong> Start the night on your side, hugging a pillow in front of you, so it&#8217;s harder to roll all the way over. Habits like this don&#8217;t change overnight, so be patient with yourself.</p>
-    <h3>2. On your back with a stack of pillows</h3>
-    <p>Propping your head up on several pillows pushes your chin down toward your chest, the same posture as looking down at your phone, held all night.</p>
-    <p class="sg-try"><strong>Try instead:</strong> Aim for neutral: your face points at the ceiling, not tipped back and not tucked down. For a lot of people that&#8217;s one pillow, sometimes thinner than you&#8217;d think.</p>
-    <h3>3. Side sleeping on the wrong pillow height</h3>
-    <p>On your side there&#8217;s a gap between your shoulder and your ear. Too thin a pillow and your head drops into it; too thick and it tips up. Pushing an arm under the pillow to make up the difference scrunches your shoulder toward your ear.</p>
-    <p class="sg-try"><strong>Try instead:</strong> Choose a pillow that fills the shoulder-to-bed gap. A pillow between your knees helps keep your hips level too.</p>
-    <h3>4. Falling asleep sitting up</h3>
-    <p>On the couch, in the recliner or in the passenger seat, your head drops to one side or forward, with only small muscles and ligaments holding it, and then you jerk awake.</p>
-    <p class="sg-try"><strong>Try instead:</strong> If you catch yourself nodding off on the couch, that&#8217;s your cue to go to bed. On road trips, pack a travel pillow or a rolled-up jacket so your head doesn&#8217;t flop to the side.</p>
-    <h3>5. Scrolling in bed</h3>
-    <p>Propped on an elbow, head tilted, looking down at your phone for twenty minutes before you fall asleep.</p>
-    <p class="sg-try"><strong>Try instead:</strong> Put the phone on the nightstand, or hold it up at eye level. Screens come up to you, not you down to them.</p>
+    <h2 id="avoid">Five positions I&#8217;d steer you away from</h2>
+    <article class="sv-card" id="stomach">
+      <h3><span>1</span>Stomach sleeping</h3>
+      <div class="sv-pair"><figure class="sv-fig sv-no"><img src="assets/images/sleep/stomach.webp" alt="Dr. Sylvia showing stomach sleeping with her head turned" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10005; Avoid</figcaption></figure><figure class="sv-fig sv-yes"><img src="assets/images/sleep/hug.webp" alt="Dr. Sylvia on her side hugging a pillow" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10003; Try this</figcaption></figure>
+      </div><p>Your head has to turn all the way to one side to breathe, and it stays there for hours.</p>
+      <p class="sg-try"><strong>Try instead:</strong> Start on your side, hugging a pillow so it&#8217;s harder to roll over. Be patient; habits take time.</p>
+      <p class="sv-links"><a class="sv-link" href="https://www.youtube.com/shorts/M-UjugoejSQ" target="_blank" rel="noopener">&#9654; Watch: why I&#8217;d change this one first</a></p>
+    </article><article class="sv-card" id="stack">
+      <h3><span>2</span>A stack of pillows</h3>
+      <div class="sv-pair"><figure class="sv-fig sv-no"><img src="assets/images/sleep/stack.webp" alt="Dr. Sylvia on two stacked pillows with her chin pushed toward her chest" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10005; Avoid</figcaption></figure><figure class="sv-fig sv-yes"><img src="assets/images/sleep/back.webp" alt="Dr. Sylvia on one pillow, face toward the ceiling" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10003; Try this</figcaption></figure>
+      </div><p>Your chin gets pushed toward your chest, like looking down at your phone all night.</p>
+      <p class="sg-try"><strong>Try instead:</strong> One pillow, face pointing at the ceiling.</p>
+      <p class="sv-links"><a class="sv-link" href="https://www.youtube.com/shorts/T-7wYTuo6L8" target="_blank" rel="noopener">&#9654; Watch: too many pillows?</a></p>
+    </article><article class="sv-card" id="height">
+      <h3><span>3</span>The wrong pillow height on your side</h3>
+      <div class="sv-pair"><figure class="sv-fig sv-no"><img src="assets/images/sleep/thin.webp" alt="Head dropping into a thin pillow" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10005; Avoid</figcaption></figure><figure class="sv-fig sv-yes"><img src="assets/images/sleep/right.webp" alt="Head level on the right pillow" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10003; Try this</figcaption></figure>
+      </div><p>Too thin and your head drops. Too thick and it tips up. An arm under the pillow scrunches your shoulder.</p>
+      <p class="sg-try"><strong>Try instead:</strong> Fill the gap between your shoulder and your ear.</p>
+      <p class="sv-links"><a class="sv-link" href="#pillow">Compare all four</a></p>
+    </article><article class="sv-card" id="couch">
+      <h3><span>4</span>Falling asleep sitting up</h3>
+      <div class="sv-side"><figure class="sv-fig sv-no"><img src="assets/images/sleep/couch.webp" alt="Dr. Sylvia on the couch with her head dropping to one side" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10005; Avoid</figcaption></figure><div>
+      <p>Your head drops to the side or forward, with only small muscles and ligaments holding it.</p>
+      <p class="sg-try"><strong>Try instead:</strong> Nodding off on the couch is your cue to go to bed. In the car, bring a travel pillow or a rolled-up jacket.</p>
+      <p class="sv-links"><a class="sv-link" href="https://www.youtube.com/shorts/dB9tteddmCA" target="_blank" rel="noopener">&#9654; Watch: sleeping on the couch</a><a class="sv-link" href="/favorites#travel">My travel pillow</a></p></div></div>
+    </article><article class="sv-card" id="phone">
+      <h3><span>5</span>Scrolling in bed</h3>
+      <div class="sv-side"><figure class="sv-fig sv-no"><img src="assets/images/sleep/phone.webp" alt="Dr. Sylvia lying down looking at her phone with her head tilted" width="1200" height="900" loading="lazy" decoding="async"><figcaption>&#10005; Avoid</figcaption></figure><div>
+      <p>Head tilted, looking down, for twenty minutes before you even fall asleep.</p>
+      <p class="sg-try"><strong>Try instead:</strong> Put the phone on the nightstand, or hold it up at eye level.</p>
+      <p class="sv-links"><a class="sv-link" href="https://www.youtube.com/watch?v=IoH3CyRfbaI" target="_blank" rel="noopener">&#9654; Watch: all five positions</a></p></div></div>
+    </article>
 
-    <h2>Bonus: getting out of bed</h2>
-    <p>A quick, twisting sit-up is the first move I&#8217;d change. Instead, roll onto your side like a log, let your feet drop off the edge of the bed, and push yourself up with your arms. Your neck and back move together and nothing twists. It takes about ten seconds.</p>
+    <h2 id="getup">Bonus: getting out of bed</h2>
+    <div class="sv-card sv-get">
+      <div class="sv-vid"><video autoplay muted loop playsinline controls preload="metadata" poster="assets/images/sleep/getup-poster.webp" width="720" height="960" aria-label="Silent clip of Dr. Sylvia rolling onto her side and pushing up to sit"><source src="assets/video/sleep-roll-out-of-bed.mp4" type="video/mp4"></video><img class="sv-print" src="assets/images/sleep/getup-poster.webp" alt="Rolling onto the side to get out of bed" width="720" height="960"></div>
+      <div><p>Skip the quick, twisting sit-up. Your neck and back should move together.</p>
+      <ol class="sv-steps"><li><strong>Roll</strong> onto your side like a log.</li><li><strong>Drop</strong> your feet off the edge of the bed.</li><li><strong>Push up</strong> with your arms.</li></ol><p>It takes about ten seconds.</p></div>
+    </div>
+
+    <h2 id="check">Your bedtime check</h2>
+    <p class="sv-sub">Tap each one as you go.</p>
+    <div class="sv-check">
+      <label><input type="checkbox"><span><strong>Photo check.</strong> My nose lines up with the middle of my chest.</span></label>
+      <label><input type="checkbox"><span><strong>On my back:</strong> my face points at the ceiling.</span></label>
+      <label><input type="checkbox"><span><strong>On my side:</strong> my pillow fills the gap, with no arm under it.</span></label>
+      <label><input type="checkbox"><span><strong>Pillow:</strong> not flat or lumpy. Height matters more than brand.</span></label>
+      <label><input type="checkbox"><span><strong>Mattress:</strong> no dip where I lie. My hips aren&#8217;t lower than my shoulders.</span></label>
+      <label><input type="checkbox"><span><strong>Morning check:</strong> I&#8217;ll notice how my neck feels for a week after any change.</span></label>
+    </div>
 
     <h2>Daytime habits that show up at night</h2>
-    <ul>
-      <li><strong>Raise your screens.</strong> Bring your phone and laptop up toward eye level.</li>
-      <li><strong>Take movement breaks.</strong> Every 30 to 45 minutes, stand up, roll your shoulders and gently look side to side.</li>
-      <li><strong>Long drives:</strong> sit back so your head rests near the headrest, and stop for a stretch every hour or two.</li>
-      <li><strong>Carrying little ones:</strong> switch sides often and hold your child close to your body.</li>
-    </ul>
+    <div class="sv-day">
+      <p><strong>Raise your screens</strong>Bring your phone and laptop up toward eye level.<a class="sv-link" href="https://www.youtube.com/shorts/E6s-gwGzZ8c" target="_blank" rel="noopener">&#9654; Desk setup tips</a></p>
+      <p><strong>Take breaks</strong>Every 30 to 45 minutes, stand, roll your shoulders and gently look side to side.</p>
+      <p><strong>Long drives</strong>Sit back so your head rests near the headrest. Stop to stretch every hour or two.</p>
+      <p><strong>Carrying little ones</strong>Switch sides often and hold your child close.</p>
+    </div>
+
+    <div class="sv-next">
+      <div><h2>Curious how your head sits by day?</h2><p>Take my free posture scan with your phone camera. It takes a few minutes, right at home.</p></div>
+      <a class="btn btn-onteal btn-lg" href="/posture-check?utm_source=sleep-guide&amp;utm_medium=guide&amp;utm_campaign=posture-scan">Take the free scan</a>
+    </div>
 
     <h2>When to have your neck looked at</h2>
-    <p>If you&#8217;ve changed your pillow and your position and you still wake up stiff, one side always feels tighter, or your head tilts when you look straight ahead, it may be worth asking about an upper cervical evaluation. A lot of how your head sits starts at the very top of the neck.</p>
-    <p>I bring gentle, instrument-based upper cervical care to homes in Gaffney, Spartanburg, Greenville, Greer, Simpsonville, Mauldin, Taylors and Boiling Springs, with no twisting or popping. Text me at <a href="sms:+18034291231">803-429-1231</a> or <a href="https://sendlynx.com/book/at-home-chiropractic" target="_blank" rel="noopener">book a visit</a>.</p>
-    <p>More plain-English videos: <a href="https://www.youtube.com/@Dr.SylviaFrierson" target="_blank" rel="noopener">youtube.com/@Dr.SylviaFrierson</a></p>
-    <p><em>Dr. Sylvia Frierson, DC &middot; At Home Chiropractic &middot; athomechiropractic.info</em></p>
+    <div class="sv-look"><img src="assets/images/gentle-instrument-adjust-800.webp" alt="Dr. Sylvia giving a gentle instrument adjustment at a home visit" width="800" height="600" loading="lazy" decoding="async"><div>
+    <p>If you&#8217;ve changed your pillow and position and still wake up stiff, one side always feels tighter, or your head tilts when you look straight ahead, it may be worth asking about an upper cervical evaluation.</p>
+    <p>I bring gentle, instrument-based care to homes in Gaffney, Spartanburg, Greenville, Greer, Simpsonville, Mauldin, Taylors and Boiling Springs, with no twisting or popping. Text me at <a href="sms:+18034291231">803-429-1231</a> or <a href="https://sendlynx.com/book/at-home-chiropractic" target="_blank" rel="noopener">book a visit</a>.</p>
+    <p><em>Dr. Sylvia Frierson, DC &middot; At Home Chiropractic &middot; athomechiropractic.info</em></p></div></div>
   </div>
 </div>
 <section class="cta-band" id="book">
